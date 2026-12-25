@@ -51,7 +51,7 @@ Firebase hosting, MDSVEX posts, [HMR on post edits](/blog/hot-reload-hmr-post-ed
 
 Cursor is how a bunch of other work got done faster, too. Those get their own posts; this one is the meta note.
 
-I have been in production with directed agents (Gemini, then Cursor). I started at BidSquare, an online auction SaaS — I cannot share their internals, but I *can* write about what I learned branching into Rust and building a JSON-serializable theme engine in SvelteKit. There is [MedTimeLog.com](https://medtimelog.com) v2 with full E2EE. Amber Ferenz’s site got interactive search and filtering of her works. There is a `taocode-audioplayer`. Life stuff, too: the easy habits are six years on, and the pets on this homepage are a story I owe.
+I have been in production with directed agents (Gemini, then Cursor). I started at BidSquare, an online auction SaaS — I cannot share their internals, but I *can* write about what I learned branching into Rust and building a JSON-serializable theme engine in SvelteKit. There is [MedTimeLog.com](https://medtimelog.com) v2, which encrypts names, dosages, and medication notes in your browser. Amber Ferenz’s site got interactive search and filtering of her works. There is a `taocode-audioplayer`. Life stuff, too: the easy habits are six years on, and the pets on this homepage are a story I owe.
 
 So: more writing, finally. Same irregular schedule. Lower excuse budget.
 

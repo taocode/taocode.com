@@ -1,0 +1,98 @@
+---
+title: 'OK Chore: "I''ve Got It" Instead of "You Do It"'
+slug: 'ok-chore'
+creationDate: '2026-12-25'
+category: 'Portfolio'
+excerpt: 'A shared chore list with no assignments, no points, and no penalties. Also ninety-six characters and a lost penguin, because I went a bit crazy.'
+lead: A simple list of what needs doing, and who did it. Then I went a bit crazy.
+thumbnail: '$lib/images/portfolio/ok-chore-thumbnail.jpg'
+site_url: https://okchore.com
+follows: moving-from-cursor-to-claude
+tags:
+  - OK Chore
+  - Svelte
+  - Rust
+  - Claude
+  - Gemini
+  - MCP
+  - Illustration
+---
+
+[OK Chore](https://okchore.com) is a shared list for a household. It answers two questions: does this need doing, and did someone already do it?
+
+A task is OK, then due, then past due. You do it, you log it, and the clock starts again from when it was *actually* done. That is the whole idea, and I wanted it to be clean, quick, and nice to look at.
+
+## Nobody gets assigned
+
+Most chore apps start with whose job it is. I did not want that. Once a chore belongs to one person, everybody else can stop seeing it, and when it is late, it is somebody's fault.
+
+So in OK Chore you can't assign a task to anyone. What you can do is tap **I've got it**. Your face shows up on the task, everyone sees it is covered, and two people don't both drive to the store for cat litter. If you don't get to it, the offer quietly fades after a few hours. Nobody gets a report about it.
+
+Tasks can be past due here. People can't.
+
+## No points, no penalties
+
+We had points in the plan, and even payouts for the kids. We took them out before building them. Put a price on a chore and the question stops being "what does the house need?" and turns into "what's it worth?" Now you have a boss and some workers, and you *live* there.
+
+There are no streaks and no leaderboard either. Skip a busy weekend and nothing wilts, shrinks, or looks sad at you.
+
+What there is instead is **thank you**. Someone cleans the litter box, you tap, and they get a heart, a flower, some fruit, or a gold star. It is a small thing. It is also the thing I would most like to see more of in any house.
+
+My favorite part is how fast it goes around. Someone logs a chore, and every open screen in the house updates right then. No refresh, no waiting. A little message pops up to say who did what, and the thank-you button is right there on it. It feels like magic, and I helped build it.
+
+## So what is under the tarp?
+
+Here is the silly part. Your household lives in a world, and something is growing in the middle of it.
+
+![Main Street by day: a covered heap in the middle of an old west street, tumbleweed animals beside it, and the household's characters lined up in front in hats](/images/ok-chore-main-street.webp)
+
+Every shared chore anyone logs adds a little to it. The gutters and the litter box count the same, and nothing says who did more. You don't find out what it is until it is finished. In Western it might be a tumbleweed jackalope, or a flying saucer. In Gardenia it is a melon, and some of the melons are dragons.
+
+The thank-yous count too. On Main Street, each one lights a bulb on the string, and when the whole string is lit, the next surprise is a special one.
+
+![Main Street at night with every bulb lit and a giant tumbleweed longhorn strung with lights](/images/ok-chore-main-street-night.webp)
+
+It is a completely ridiculous reward for working together, and I want to see every one of them arrive.
+
+## Then I went a bit crazy
+
+I needed a few faces for the "I've got it" button. There are now ninety-six characters from eight worlds. A ninth, Aviaria, is still a concept: a world of sky and birds that Claude and I will design together when we get to it.
+
+Every one has a name, and the names were *a lot* of work. Claude would suggest some. I would carry them over to Gemini, argue about them there, and come back with one. Claude only ever saw the winner. Behind most names were another four to six rounds with Gemini, and the long ones went to about fifteen. For *each name.*
+
+I regret nothing. A few of my favorite results:
+
+- **Shelby**, a tortoise named after a very fast car. Will be there shortly.
+- **Wormsworth**, a worm and a poet. Wandered lonely as a clod.
+- **Ingrid**, an iceberg. There is more to it than you can see.
+- **Fib**, a nautilus, short for Fibonacci. Each story is as long as the last two put together.
+- **Thad and Stu**, a toad and the toadstool it sits on. Say it quickly.
+- **Pudding**, a pug who works at the cat café. Says "meow." Says it as a word.
+
+And there is **Percy**, a penguin who is lost in every world but one, and quite sure it is blending in.
+
+![A sketch of the cat café in Felinia: cats at the counter and on the shelves, a giant ball of purple yarn, and a penguin wearing cat ears in a cardboard box](/images/ok-chore-cat-cafe.webp)
+
+Percy is in this one. Look for the ears.
+
+That café is still a sketch, and so are the other scenes, apart from Western and Gardenia, where a household can live today. The characters are real, though. You can pick one from any world right now.
+
+## You never have to see a penguin
+
+All of that is optional. There is a plain look that is just the list, in black and white. I will try not to take it personally.
+
+You can go further than that and never open the site at all. OK Chore connects to Gemini or Claude Code, so you can ask what is due, or just say "I cleaned the cat fountain," and it is logged. If the agent you already talk to is where you want to run your household, run it from there. You choose whether it can log things or only look, it can't delete anything, and you can disconnect it whenever you like.
+
+## Your history is yours
+
+A chore list gets more useful the longer you keep it, so it should never be a trap. You can download your history as a spreadsheet, or your whole household as a zip, and import that zip here or on another OK Chore server.
+
+Coming from another app? Your agent can help with that today: give it your old history, and it can set up the tasks and log what you did on the days you did it. Importers for the usual formats are coming soon.
+
+## It still has to be a good list
+
+The fun never gets in the way. The tasks are always first, and the picture sits below them.
+
+I did not draw this by hand, and I did not do it alone. Claude drew it and built most of it with me, and I chose, nudged, and said "not yet" a lot. That story, including eighteen rounds on the icon, is in [the post before this one](/blog/moving-from-cursor-to-claude).
+
+What I wanted was a chore list that feels like people looking after a place together. If it also gets you to scrub the cat fountain because you *have* to know what is under the tarp, that is OK.

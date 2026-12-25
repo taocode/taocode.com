@@ -91,9 +91,9 @@ Unpublished work, newest ideas mixed with older threads. Order is not a release 
 - Status: idea
 - Category: Portfolio
 - Slug:
-- Related: [`resurrecting-this-blog-with-cursor`](../src/posts/resurrecting-this-blog-with-cursor.svx)
-- Site chrome: listed in [`CurrentProjects.svelte`](../src/lib/components/content/CurrentProjects.svelte) as MedTimeLog
-- Notes: Planned and built with Cursor. Full E2EE, cooldown set features. Lead with the product; Cursor is how it was realized faster.
+- Related: [`resurrecting-this-blog-with-cursor`](../src/posts/resurrecting-this-blog-with-cursor.svx); [`moving-from-cursor-to-claude`](../src/posts/moving-from-cursor-to-claude.svx); pipeline item *Branching into Rust (and a fast API)*
+- Site chrome: [`CurrentProjects.svelte`](../src/lib/components/content/CurrentProjects.svelte) updated 2026-12-25 to Rust and SQLite; GitHub link removed while the repo is private.
+- Notes: v2 planned and built with Cursor on Supabase; moved with Claude to one Rust binary with embedded SQLite (first Rust commit 2026-12-06, serving medtimelog.com 2026-12-11). Lead with the product: cooldown sets, vaccines, sharing. Speed story, from the commits: 18 MB of dose history per homepage load (`be73abd`), 34 requests and a double load on the recipient page (`49765e3`), a second refresh after every dose (`1ffdd08`). Under 30 MB of memory on average. Privacy wording: say names, dosages and medication notes are encrypted in the browser, matching the app's Privacy page, not "full E2EE"; schedule instructions and refill notes are not encrypted.
 
 ### Amber Ferenz — interactive works search
 
@@ -131,6 +131,8 @@ Newest first. URL: `/blog/{slug}`
 
 | Date | Category | Title | Slug | File |
 |------|----------|-------|------|------|
+| 2026-12-25 | Portfolio | OK Chore: "I've Got It" Instead of "You Do It" | `ok-chore` | [`src/posts/ok-chore.svx`](../src/posts/ok-chore.svx) |
+| 2026-12-25 | Programming | Moving from Cursor to Claude | `moving-from-cursor-to-claude` | [`src/posts/moving-from-cursor-to-claude.svx`](../src/posts/moving-from-cursor-to-claude.svx) |
 | 2026-09-07 | Programming | Resurrecting This Blog with Cursor | `resurrecting-this-blog-with-cursor` | [`src/posts/resurrecting-this-blog-with-cursor.svx`](../src/posts/resurrecting-this-blog-with-cursor.svx) |
 | 2022-11-19 | Programming | Svelte Headroom - My First NPM Package! | `svelte-headroom-my-first-npm-package` | [`src/posts/svelte-headroom-my-first-npm-package.svx`](../src/posts/svelte-headroom-my-first-npm-package.svx) |
 | 2022-10-15 | Programming | Hot Reload (HMR) Post Edits | `hot-reload-hmr-post-edits` | [`src/posts/hot-reload-hmr-post-edits.svx`](../src/posts/hot-reload-hmr-post-edits.svx) |

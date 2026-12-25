@@ -1,14 +1,27 @@
-<script>
+<script lang="ts">
   import Icon from '@iconify/svelte';
 
-  const projects = [
+  // Leave out githubLink while a repo is private: visitors get a 404.
+  const projects: {
+    name: string;
+    description: string;
+    techStack: string;
+    websiteLink: string;
+    githubLink?: string;
+  }[] = [
+    {
+      name: 'OK Chore',
+      description:
+        'Shared household chore list with no assignments, points, or penalties.',
+      techStack: 'Rust, Axum, SQLite, SvelteKit, Tailwind CSS, Skeleton UI',
+      websiteLink: 'https://okchore.com',
+    },
     {
       name: 'MedTimeLog',
-      description: 'Medication time log with end-to-end encryption.',
-      techStack:
-        'SvelteKit, Svelte, Tailwind CSS v4, Skeleton UI, Supabase, Drizzle, Firebase',
+      description:
+        'Medication time log that encrypts names, dosages, and notes in your browser.',
+      techStack: 'Rust, Axum, SQLite, SvelteKit, Tailwind CSS, Skeleton UI',
       websiteLink: 'https://medtimelog.com',
-      githubLink: 'https://github.com/taocode/medtimelog',
     },
     {
       name: 'Audio Player',
@@ -44,14 +57,16 @@
               <Icon icon="feather:external-link" />
             </a>
           {/if}
-          <a
-            href={project.githubLink}
-            class="inline-flex"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Link to GitHub for {project.name}">
-            <Icon icon="fa6-brands:github" />
-          </a>
+          {#if project.githubLink}
+            <a
+              href={project.githubLink}
+              class="inline-flex"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Link to GitHub for {project.name}">
+              <Icon icon="fa6-brands:github" />
+            </a>
+          {/if}
         </div>
       </div>
       <div class="mt-3 md:mt-0">

@@ -1,0 +1,73 @@
+---
+title: 'Moving from Cursor to Claude'
+slug: 'moving-from-cursor-to-claude'
+creationDate: '2026-12-25'
+category: 'Programming'
+excerpt: 'Three weeks, two apps, one very small server. What Claude and I got wrong, what we fixed, and eighteen rounds of drawing one icon.'
+lead: In September I wrote that Cursor brought this blog back. In December I moved to Claude, and the way I work changed again.
+follows: resurrecting-this-blog-with-cursor
+tags:
+  - Claude
+  - Cursor
+  - AI Coding
+  - Rust
+  - SQLite
+  - Svelte
+---
+
+In September I wrote about [resurrecting this blog with Cursor](/blog/resurrecting-this-blog-with-cursor). I meant it, and I still do. Then SpaceXSI bought Cursor, and at the end of November it [became Grok Build](https://thenewstack.io/spacex-cursor-grok-build/). It had been getting too Grok-focused for me already. The new name just said it out loud.
+
+So I tried Claude on a side project. That was December 5, and I have not gone back.
+
+## Two apps in three weeks
+
+The side project was a household chore list called HoneyDue. I started it with Cursor: twelve commits in one day, and a good start. Claude and I have made nearly every commit since. It is called [OK Chore](https://okchore.com) now, which is a much better name.
+
+It is a Rust server with SQLite inside it, and the web app is baked into the same file. One program, one database file. It went so well that I looked over at [MedTimeLog](https://medtimelog.com), my medication log, which was running on Supabase and Firebase, and wondered why it wasn't built that way too.
+
+Five days after the first Rust commit, it was. MedTimeLog now averages under 30 MB of memory on a Google e2-small, a very cheap server it shares with OK Chore and a few other things. Names, dosages, and medication notes are still encrypted in your browser before they leave it. Restic sends encrypted backups to Backblaze B2 every night, and we practiced a restore, because a backup you have never restored is a rumor.
+
+It is also *fast*. There is next to no waiting, and that alone makes it easier to use.
+
+## Rust did not do that by itself
+
+It would be easy to say "I rewrote it in Rust" and take a bow. A lot of the speed came from no longer doing silly things.
+
+**We downloaded everything to show one line.** To say when you last took something, the homepage fetched every dose that person had ever logged, then kept one row per medication. That was 18 MB of JSON per visit. That code went back to February.
+
+**We asked the same question over and over.** Opening one person's page took 34 requests, and the whole load ran twice. It is one request now.
+
+**We told ourselves our own news.** When you log a dose, the server tells every open tab to refresh, including the tab that just logged it, which had already refreshed. So every change loaded everything twice. Both apps did it.
+
+As a developer, that list is embarrassing. But my ego matters less than how well the thing works, and none of it was hard to fix once somebody measured it. Before you switch languages, look at what you are sending.
+
+## Claude makes messes too
+
+The first item on that list was there before Claude. The last one was not: we added live updates together in December, and the double refresh came with them.
+
+There were others. One OK Chore release had an edit page that reloaded forever and wiped out whatever you were typing. Another renamed things so thoroughly that any device that had used the app before opened to a blank screen.
+
+What I like is what happens next. We fix it, and then we write down *why* in a file that gets read before the next change. The blank screen became a rule: open the old version, then the new one, without clearing anything in between.
+
+That is also why switching tools was cheap. The notes about how each project works live in the project, in plain Markdown. Claude picked them up and kept going.
+
+## Eighteen rounds for one icon
+
+My favorite thing we made is small.
+
+<img src="/images/okchore-icon.svg" width="160" height="160" class="mx-auto my-6 block" alt="The OK Chore icon: an O with a K inside it, and the top of the K is a check mark" />
+
+It is an O with a K inside it, and the top of the K is a check mark. It says OK, and it says done.
+
+We did not start there. We started with a rope lasso and a check. Then a knotted rope, a horizon, a desert sunset, and a K lying on its back. Round twelve was the turn: what if it were as simple as a cattle brand? One color, one line weight. Six more rounds settled the letters and got the O sitting dead center, with the check running right off the edge.
+
+I could have drawn it myself, eventually. Claude would not have gotten there without me: it can draw three more versions before I finish my coffee, but it does not know which one makes me grin. Together we got there in about a day, and I love it.
+
+## What I learned
+
+- **Measure before you rewrite.** The biggest wins were things we *stopped* doing.
+- **Smaller is a feature.** One program and one file is easy to run, easy to back up, and easy to understand.
+- **Ask for the review.** Claude is very good at finding what is wrong with code, including its own, if you ask.
+- **Taste is still my job.** So is knowing what the thing is for, and saying "not yet" seventeen times.
+
+OK Chore and MedTimeLog each deserve their own post, and they will get one. Same irregular schedule as ever.
