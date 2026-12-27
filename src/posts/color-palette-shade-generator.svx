@@ -6,7 +6,6 @@ published: 2022-08-29T09:20:00Z
 category: 'Programming'
 excerpt: I created an interactive color shade generating app with Svelte
 lead: Want to create a color palette based on color theory?
-layout: blog
 author: Mark Jones
 site_url: https://color-palette-shade-generator.web.app
 thumbnail: $lib/images/programming/color-palette-shade-generator-thumbnail.png
@@ -16,9 +15,9 @@ tags:
   - Firebase hosting
 ---
 
-I wanted an HSL based shade generator but *I couldn't just stop there,* I incorporate color theory functions to explore accent colors. Check out: [color-palette-shade-generator.web.app](https://color-palette-shade-generator.web.app/).
+I wanted an HSL based shade generator but _I couldn't just stop there,_ I incorporate color theory functions to explore accent colors. Check out: [color-palette-shade-generator.web.app](https://color-palette-shade-generator.web.app/).
 
-A Svelte(+Kit) App that to explore color schemes based on 1 color and color theory schemes: *Monochromatic, Dark/Light, Complementary, Analogous, Split Complementary, Triadic, and Tetradic.*
+A Svelte(+Kit) App that to explore color schemes based on 1 color and color theory schemes: _Monochromatic, Dark/Light, Complementary, Analogous, Split Complementary, Triadic, and Tetradic._
 
 ## Lessons Learned
 
@@ -26,7 +25,7 @@ This was a great project for depening my Svelte knowledge. I have more to learn 
 
 ### Converting Colors Between Notation Systems is Imperfect
 
-I started by dynamically storing the Hexadecimal notation of the color, like this: `?color=9132a4`, on the query string (URLParams) but discovered how the hue would drift when converting from and to HSL; hexadecimal or rgb encodings don't often translate exactly to a hue at 1/10th precision (0.1). 
+I started by dynamically storing the Hexadecimal notation of the color, like this: `?color=9132a4`, on the query string (URLParams) but discovered how the hue would drift when converting from and to HSL; hexadecimal or rgb encodings don't often translate exactly to a hue at 1/10th precision (0.1).
 
 Since this project is HSL based, I shifted to encoding the color values in the URL so now `?H=240.0&S=75&L=50&A=1` allow you to return to the color you've chosen without drift.
 
@@ -38,7 +37,7 @@ Stores made sense to me working on this; rather than sending a value to a compon
 
 Examples of stores I use on this project: `hue`, `saturation`, `lightness`, `aplha`, etc... with the HSLA as individual stores I can derive a $color store via `derived([hue,saturation,lightness,alpha], ([$H,$S,$L,$A],set)...`. Unlocking [derived stores](https://svelte.dev/docs#run-time-svelte-store-derived) felt like a win and helped to simplify and unify the code.
 
-In my next update to the code that makes this blog, I plan to use a store for blog posts to provide a better editing experience. Currently post edits do not show up interactively under `dev`, unlike every other edit. I anabashedly forked this from Markus Hatvan's code *(which he's pulled/privatized)* and now I have some additional improvements I'd like to make.
+In my next update to the code that makes this blog, I plan to use a store for blog posts to provide a better editing experience. Currently post edits do not show up interactively under `dev`, unlike every other edit. I anabashedly forked this from Markus Hatvan's code _(which he's pulled/privatized)_ and now I have some additional improvements I'd like to make.
 
 ### Debounce URL History
 
@@ -56,6 +55,6 @@ I really enjoyed making this app. Svelte is very fast, starting up quicker than 
 
 I'm gaining greater competence and a greater understanding with each project but this one was especially fun and satisfying to watch the colors change.
 
-I hope other web dev folks *(and maybe more?)* find this a helpful tool; ultimately the output is quite simple and could be abstracted into API which would mostly just be an export of my `$lib` functions.
+I hope other web dev folks _(and maybe more?)_ find this a helpful tool; ultimately the output is quite simple and could be abstracted into API which would mostly just be an export of my `$lib` functions.
 
 Let me know what you think, leave a comment or send a message any way you like!

@@ -19,7 +19,7 @@ My dark mode toggle honors your system preferences: if your system theme prefere
 
 From a diff summary comparison `37 files changed, 160 insertions(+), 306 deletions(-)`. This included a few other updates but the majority was dark mode edits. It's probably easier if you start with plans for dark mode but adding it involves some analisys:
 
-**Just add *dark:(bg-color text-color)* or abstract a common CSS class?** The answer varies.
+*Just add _dark:(bg-color text-color)_ or abstract a common CSS class?* The answer varies.
 
 ## Additional color abstractions
 
@@ -27,7 +27,7 @@ An additional color abstraction can be helpful; the color 'text-gray' can become
 
 ### WindiCSS Example
 
-``` js
+```js
 // windi.config.js
 theme: {
   colors: {
@@ -48,7 +48,7 @@ theme: {
 
 ### Global CSS Dark Inversion for Color Abstractions
 
-``` css
+```css
 /* global.css */
 .dark .bg-gray {
   @apply bg-gray-700;
@@ -66,7 +66,7 @@ theme: {
 
 ## Consider Nightwind for TailwindCSS
 
-[JJRanalli](https://github.com/jjranalli) came up with a clever solution inverting your colors called [Nightwind](https://nightwindcss.com/). Seems pretty cool and includes honoring your system preference and *even though it defaults to light,* I won't hold that against it. Maybe WindiCSS will get something like that too.
+[JJRanalli](https://github.com/jjranalli) came up with a clever solution inverting your colors called [Nightwind](https://nightwindcss.com/). Seems pretty cool and includes honoring your system preference and _even though it defaults to light,_ I won't hold that against it. Maybe WindiCSS will get something like that too.
 
 ## Toggle adapted from munxar's windicss example
 
@@ -76,7 +76,7 @@ I'm thankful for [munxar's WindiCSS+SvelteKit example](https://github.com/munxar
 
 By using `window.matchMedia('(prefers-color-scheme: ...)').matches` I can honor your preference. Using the code below, it ultimately defaults to dark but adjusts on first loading and upon changing your system's setting.
 
-``` js
+```js
 let dark = true
 const updateSystemPreferenceDarkTheme = () => {
   dark = ! matchMedia('(prefers-color-scheme: light)').matches
@@ -91,19 +91,18 @@ onMount(() => {
 
 ## 3D Rotation Effect on Blog Cards
 
-When you hover or focus on a blog card, a 3D animation rotates and shows the thumbnail image or title. 
+When you hover or focus on a blog card, a 3D animation rotates and shows the thumbnail image or title.
 
-I thought this might help a slow browser or connection feel faster. Upon tapping the card to the blog entry, you hover/focus briefly before navigating to the actual page. But page navigation is so fast that the animation is rarely ever seen when you tap on the entry. *Is it worth adding a delay for touch events to see the animation just before navigationg?* Tell me below.
+I thought this might help a slow browser or connection feel faster. Upon tapping the card to the blog entry, you hover/focus briefly before navigating to the actual page. But page navigation is so fast that the animation is rarely ever seen when you tap on the entry. _Is it worth adding a delay for touch events to see the animation just before navigationg?_ Tell me below.
 
 ## Fixed Header Hider
 
-I like *and loathe* fixed headers. They're great, except when they cover the #target or take up too much space on my not-very-tall laptop screen. There are many ways to adjust this but getting it entirely out of the way seems perfect to me.
+I like _and loathe_ fixed headers. They're great, except when they cover the #target or take up too much space on my not-very-tall laptop screen. There are many ways to adjust this but getting it entirely out of the way seems perfect to me.
 
-[Headroom.js](https://wicky.nillia.ms/headroom.js/) allows one to show the fixed navigation when you scroll up, making the assumption that you may want to use the navigation. The Back To Top button on this site borrows the same technique and both will show when you're at the bottom of the page. I adapted [svelte-headroom](https://github.com/collardeau/svelte-headroom) to include options for pinning to the bottom *for Back To Top*, show and hide at top and bottom, similar to `headroom.js`.
+[Headroom.js](https://wicky.nillia.ms/headroom.js/) allows one to show the fixed navigation when you scroll up, making the assumption that you may want to use the navigation. The Back To Top button on this site borrows the same technique and both will show when you're at the bottom of the page. I adapted [svelte-headroom](https://github.com/collardeau/svelte-headroom) to include options for pinning to the bottom _for Back To Top_, show and hide at top and bottom, similar to `headroom.js`.
 
-What do you think? Do you loathe fixed headers? *Love them?*
+What do you think? Do you loathe fixed headers? _Love them?_
 
 ## Improvement Recommendations Welcome
 
 If you've got a better way to handle the dark mode toggle, something that's more intelligently integrated with the tailwind/windi theme, please share. I feel like there must be a better way to this; inverting most everything (with exclusions) could be much simpler... What do you think? How do you add Dark Mode? Any neat tricks?
-

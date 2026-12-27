@@ -7,7 +7,6 @@ category: 'Portfolio'
 excerpt: Artist Stephen Czaikoski's virtual online gallery.
 lead: Built with Hugo and WidiCSS with Swiper carousel.
 site_url: https://StephenC.art
-layout: blog
 author: Mark Jones
 thumbnail: $lib/images/portfolio/stephenc-thumbnail.jpg
 tags:
@@ -25,10 +24,10 @@ Stephen Czaikoski is a talented artist that I've known for my entire life becaus
 Show off Stephen's art via
 
 1. Image Gallery
-1. Carousel
-1. Zoom enabled for detailed views
+2. Carousel
+3. Zoom enabled for detailed views
 
-Using [Hugo's native image processing](https://gohugo.io/content-management/image-processing/) with [WindiCSS](https://windicss.org/) and [Swiper](https://swiperjs.com/), I combined them all to provide www.stephenc.art.
+Using [Hugo's native image processing](https://gohugo.io/content-management/image-processing/) with [WindiCSS](https://windicss.org/) and [Swiper](https://swiperjs.com/), I combined them all to provide [www.stephenc.art](http://www.stephenc.art).
 
 ## Hugo Image Optimization
 

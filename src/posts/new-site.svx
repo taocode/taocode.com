@@ -5,7 +5,6 @@ category: Programming
 creationDate: '2021-01-10'
 excerpt: The new TAOcode site launched.
 lead: Built with Svelte, Svite, Routify, Windicss, and MDSVEX
-layout: blog
 author: Mark Jones
 tags:
   - Static Site
@@ -15,11 +14,11 @@ tags:
   - WindiCSS
 ---
 
-> *May 24, 2021 Update:* this site is now powered by SvelteKit. Read more about this update on 
+> _May 24, 2021 Update:_ this site is now powered by SvelteKit. Read more about this update on
 
 I've worked on websites since Before Google (BGE). There have been so many advancements since those PERL scripts running through the `/cgi-bin/` folder in the mid-90s. I've loved the static site since before it has become the trend. It's is a direction that I like for many projects because it makes hosting faster, cheaper and more secure.
 
-I've created a handful of static sites using Hugo and 11ty and have made attempts with many other projects like Gatsby and more. Most of these I got stuck somewhere trying some combination with Tailwindcss or some image processing library. If I didn't get stuck, I became dissappointed and lacked the patience to have to wait for 1) start-up dev time over 30 seconds and 2) dev edits taking more than a couple seconds or over 20 seconds for some CSS change to update after Tailwind does all its magic. Delays in edits or long start-up times make coding way less fun and make it challenging to experiment with the code, having to pay the waiting penalty for a typo. *Uncool.*
+I've created a handful of static sites using Hugo and 11ty and have made attempts with many other projects like Gatsby and more. Most of these I got stuck somewhere trying some combination with Tailwindcss or some image processing library. If I didn't get stuck, I became dissappointed and lacked the patience to have to wait for 1) start-up dev time over 30 seconds and 2) dev edits taking more than a couple seconds or over 20 seconds for some CSS change to update after Tailwind does all its magic. Delays in edits or long start-up times make coding way less fun and make it challenging to experiment with the code, having to pay the waiting penalty for a typo. _Uncool._
 
 ## Hugo
 
@@ -29,10 +28,10 @@ Hugo, a Go Language static site generator (SSG), works well. It's been faster an
 
 ### Hugo Pros
 
-* Great starting recipe
-* Easy to be succesfull
-* Very fast site generation
-* Quick reloads for editing
+- Great starting recipe
+- Easy to be succesfull
+- Very fast site generation
+- Quick reloads for editing
 
 I love Hugo but not necessarily the Go language.
 
@@ -52,9 +51,9 @@ Advanced image processsing/optimizing can be added to Hugo but like many advance
 
 Because it's fast and effecient.
 
-This is a static site, *right?* So why use Svelte? The line between WebApp and static site is blurry; Gatsby is built React, for example.
+This is a static site, _right?_ So why use Svelte? The line between WebApp and static site is blurry; Gatsby is built React, for example.
 
-**Svelte** is the coolest development experience. I've generally had fair success in learning Svelte ideas and love how easy it is to do wizard level app features using Svelte. Ultimately, I really appreciate effeciency and speed.
+*Svelte* is the coolest development experience. I've generally had fair success in learning Svelte ideas and love how easy it is to do wizard level app features using Svelte. Ultimately, I really appreciate effeciency and speed.
 
 ## Why Routify?
 

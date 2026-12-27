@@ -22,7 +22,7 @@ Partly, I'll have some solutions here that I may want to refer back to, a notes 
 
 ## Irregular by Nature
 
-Posts will come as I have relevant information to share and in their own organic timeline. I'd previously considered something like this but I did not like the various platforms I've tried to produce it. Although my effort in producing this blog is for sharing knowledge, there's no *release schedule* and the *content strategy* is simply quality writing on interesting subjects or *hard-to-solve* problems.
+Posts will come as I have relevant information to share and in their own organic timeline. I'd previously considered something like this but I did not like the various platforms I've tried to produce it. Although my effort in producing this blog is for sharing knowledge, there's no _release schedule_ and the _content strategy_ is simply quality writing on interesting subjects or _hard-to-solve_ problems.
 
 ## General Topics
 
@@ -37,7 +37,7 @@ After I've searched a dozen times and have determined that whatever I've learned
 
 ## My Main Hustle
 
-Coding websites, themes, CMS, CDN, etc... has been my main source of income, my main hustle, instead of a side-hustle. I like programming and improving projects and deliverables. 
+Coding websites, themes, CMS, CDN, etc... has been my main source of income, my main hustle, instead of a side-hustle. I like programming and improving projects and deliverables.
 
 ## Side Hustle
 

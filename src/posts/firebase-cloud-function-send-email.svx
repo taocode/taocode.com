@@ -8,7 +8,6 @@ creationDate: '2021-03-23'
 category: Programming
 excerpt: Firebase Cloud Function to send email via MailJet with nodemailer
 lead: Lessons learned creating a Firebase Cloud Function to send an HTML form submission email via MailJet.
-layout: blog
 author: Mark Jones
 tags:
   - Email
@@ -17,13 +16,14 @@ tags:
   - Cloud Function
   - Learning
 ---
-The Hire Me form on [MarkJonesVoice](/blog/markjonesvoice) needed to be handled by *something.* Before, it was a PHP script, adapted from a the [Hugo Zen Theme's contact.php](https://github.com/frjo/hugo-theme-zen/blob/master/php/contact.php.example) and running on Google Compute Engine instance.
+
+The Hire Me form on [MarkJonesVoice](/blog/markjonesvoice) needed to be handled by _something._ Before, it was a PHP script, adapted from a the [Hugo Zen Theme's contact.php](https://github.com/frjo/hugo-theme-zen/blob/master/php/contact.php.example) and running on Google Compute Engine instance.
 
 The PHP solution seems anachronistic and requires a server just be available online, sitting there. Also, the resulting PHP code was not exactly pretty and wasn't flexible enough to send ad-hoc fields; they needed to be named in the script explicitly. The code could've accommodated that but requiring a server sitting there waiting for the occassional email just seemed wasteful.
 
-## Formsubmit.io 
+## Formsubmit.io
 
-I came across [formsubmit.io](https://formsubmit.io/) and really liked how it handled email with ad-hoc fields, *really cool*. You can choose from 3 templates to somewhat customize your email. If you want to exclude a field from being added to the email, it only needs to be prefixed with '_', also how they require the "control" fields like '_reply', etc...
+I came across [formsubmit.io](https://formsubmit.io/) and really liked how it handled email with ad-hoc fields, _really cool_. You can choose from 3 templates to somewhat customize your email. If you want to exclude a field from being added to the email, it only needs to be prefixed with '\_', also how they require the "control" fields like '\_reply', etc...
 
 Ultimately, the lack of style control led me to make my own Cloud Function but I designed it to be more like formsubmit than my lackluster PHP handler.
 
@@ -33,12 +33,11 @@ The code segments below contain just the relevant parts of the for handling AJAX
 
 ### Busboy for "multipart/form-data" (and AJAX) submission
 
-I discovered that I couldn't receive the POST via AJAX in the Cloud Function without processing it through Busboy. *Why?* When submitting an HTML Form element using AJAX (on-page submission), it's always sent as `enctype="multipart/form-data"`. This surprised me as the PHP script seamlessly handled `multipart/form-data` but node requires something to extract the fields. 
+I discovered that I couldn't receive the POST via AJAX in the Cloud Function without processing it through Busboy. _Why?_ When submitting an HTML Form element using AJAX (on-page submission), it's always sent as `enctype="multipart/form-data"`. This surprised me as the PHP script seamlessly handled `multipart/form-data` but node requires something to extract the fields.
 
 Note that this wasn't an issue for posting directly to the Cloud Function with the default `enctype="application/x-www-form-urlencoded"`. But I wanted on-page submission, so... I tracked down this code to extract the fields:
 
-
-``` ts
+```ts
 const Busboy = require('busboy');
 
 function extractMultipartFormData (req: functions.https.Request): Record<string,any> {
@@ -67,7 +66,7 @@ function extractMultipartFormData (req: functions.https.Request): Record<string,
 
 ## Email Form Handler Function
 
-``` ts
+```ts
 export const emailFormHandler =  functions.https.onRequest(async (req,res) => {
     try {
 
@@ -201,7 +200,7 @@ export const emailFormHandler =  functions.https.onRequest(async (req,res) => {
 
 Firestore must be set up and inialized by this point.
 
-``` ts
+```ts
 admin.initializeApp({
     credential: admin.credential.applicationDefault(),
     databaseURL: "path/to/your/firestore",

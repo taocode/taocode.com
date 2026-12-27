@@ -31,8 +31,10 @@
 <button
   type="button"
   title="Toggle Dark Mode"
-  class:bg-gray-800={enabled}
-  class="focus:ring-offset relative inline-flex h-8 w-5 flex-shrink-0 cursor-pointer rounded border-2 border-transparent bg-gray-500 transition-colors duration-200 ease-in-out focus:ring focus:ring-green-500 focus:outline-none dark:bg-gray-700 dark:text-gray-200"
+  class={[
+    'focus:ring-offset relative inline-flex h-8 w-5 flex-shrink-0 cursor-pointer rounded border-2 border-transparent bg-gray-500 transition-colors duration-200 ease-in-out focus:ring focus:ring-green-500 focus:outline-none dark:bg-gray-700 dark:text-gray-200',
+    enabled && 'bg-gray-800',
+  ]}
   aria-pressed={enabled}
   onclick={toggle}>
   <span class="sr-only">Use setting</span>

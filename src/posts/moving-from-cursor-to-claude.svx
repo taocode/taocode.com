@@ -27,17 +27,17 @@ It is a Rust server with SQLite inside it, and the web app is baked into the sam
 
 Five days after the first Rust commit, it was. MedTimeLog now averages under 30 MB of memory on a Google e2-small, a very cheap server it shares with OK Chore and a few other things. Names, dosages, and medication notes are still encrypted in your browser before they leave it. Restic sends encrypted backups to Backblaze B2 every night, and we practiced a restore, because a backup you have never restored is a rumor.
 
-It is also *fast*. There is next to no waiting, and that alone makes it easier to use.
+It is also _fast_. There is next to no waiting, and that alone makes it easier to use.
 
 ## Rust did not do that by itself
 
 It would be easy to say "I rewrote it in Rust" and take a bow. A lot of the speed came from no longer doing silly things.
 
-**We downloaded everything to show one line.** To say when you last took something, the homepage fetched every dose that person had ever logged, then kept one row per medication. That was 18 MB of JSON per visit. That code went back to February.
+*We downloaded everything to show one line.* To say when you last took something, the homepage fetched every dose that person had ever logged, then kept one row per medication. That was 18 MB of JSON per visit. That code went back to February.
 
-**We asked the same question over and over.** Opening one person's page took 34 requests, and the whole load ran twice. It is one request now.
+*We asked the same question over and over.* Opening one person's page took 34 requests, and the whole load ran twice. It is one request now.
 
-**We told ourselves our own news.** When you log a dose, the server tells every open tab to refresh, including the tab that just logged it, which had already refreshed. So every change loaded everything twice. Both apps did it.
+*We told ourselves our own news.* When you log a dose, the server tells every open tab to refresh, including the tab that just logged it, which had already refreshed. So every change loaded everything twice. Both apps did it.
 
 As a developer, that list is embarrassing. But my ego matters less than how well the thing works, and none of it was hard to fix once somebody measured it. Before you switch languages, look at what you are sending.
 
@@ -47,7 +47,7 @@ The first item on that list was there before Claude. The last one was not: we ad
 
 There were others. One OK Chore release had an edit page that reloaded forever and wiped out whatever you were typing. Another renamed things so thoroughly that any device that had used the app before opened to a blank screen.
 
-What I like is what happens next. We fix it, and then we write down *why* in a file that gets read before the next change. The blank screen became a rule: open the old version, then the new one, without clearing anything in between.
+What I like is what happens next. We fix it, and then we write down _why_ in a file that gets read before the next change. The blank screen became a rule: open the old version, then the new one, without clearing anything in between.
 
 That is also why switching tools was cheap. The notes about how each project works live in the project, in plain Markdown. Claude picked them up and kept going.
 
@@ -61,7 +61,7 @@ It is an O with a K inside it, and the top of the K is a check mark. It says OK,
 
 We did not start there. We started with a rope lasso and a check. Then a knotted rope, a horizon, a desert sunset, and a K lying on its back. Round twelve was the turn: what if it were as simple as a cattle brand? One color, one line weight. Six more rounds settled the letters and got the O sitting dead center, with the check running right off the edge.
 
-That was going to be the end of it. Two days after I published this, we went back for round nineteen, and it was worth it. The circle used to trim the end of the check. Now the check is straight, bigger, and *violating* the circle, in a delightful, eye-catching way. That really sells the check, and it makes the whole thing just a bit more iconic.
+That was going to be the end of it. Two days after I published this, we went back for round nineteen, and it was worth it. The circle used to trim the end of the check. Now the check is straight, bigger, and _violating_ the circle, in a delightful, eye-catching way. That really sells the check, and it makes the whole thing just a bit more iconic.
 
 Then the round one made all the others look trimmed, so of course there was a round twenty. Now the check keeps its full length and its square end everywhere. In a browser tab it breaks out past the circle. On an iPhone the whole check fits inside the rounded square. On Android the O shrank by about 8% to make room, so the tip lands right at the edge. Some phones crop tighter than that and will still trim it a little. I can live with that. I think.
 
@@ -69,9 +69,9 @@ I could have drawn it myself, eventually. Claude would not have gotten there wit
 
 ## What I learned
 
-- **Measure before you rewrite.** The biggest wins were things we *stopped* doing.
-- **Smaller is a feature.** One program and one file is easy to run, easy to back up, and easy to understand.
-- **Ask for the review.** Claude is very good at finding what is wrong with code, including its own, if you ask.
-- **Taste is still my job.** So is knowing what the thing is for, and saying "not yet" seventeen times.
+- *Measure before you rewrite.* The biggest wins were things we _stopped_ doing.
+- *Smaller is a feature.* One program and one file is easy to run, easy to back up, and easy to understand.
+- *Ask for the review.* Claude is very good at finding what is wrong with code, including its own, if you ask.
+- *Taste is still my job.* So is knowing what the thing is for, and saying "not yet" seventeen times.
 
 OK Chore and MedTimeLog each deserve their own post, and they will get one. Same irregular schedule as ever.

@@ -7,7 +7,6 @@ category: 'Portfolio'
 excerpt: Composer and bassoonist Amber Ferenz's showcase site.
 lead: Built with Hugo and WindiCSS delivered via Firebase.
 site_url: https://AmberFerenz.com
-layout: blog
 author: Mark Jones
 thumbnail: $lib/images/portfolio/amberferenz-thumbnail.jpg
 tags:
@@ -18,13 +17,13 @@ tags:
   - Firebase hosting
 ---
 
-A composer extraordinaire, Amber Ferenz is also a gifted bassoonist. She needed a place to send people to check out her stuff and not be distracted by App notifications. 
+A composer extraordinaire, Amber Ferenz is also a gifted bassoonist. She needed a place to send people to check out her stuff and not be distracted by App notifications.
 
 ## Goals
 
 1. Showcase Amber's compositions and become the authority for searches for "Amber Ferenz"
-1. Videos mostly from YouTube
-1. Links to buy scores (from third party vendor)
+2. Videos mostly from YouTube
+3. Links to buy scores (from third party vendor)
 
 ## Tech Stack
 

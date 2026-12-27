@@ -7,7 +7,6 @@ category: Programming
 excerpt: How I Improved my editing experience with this blog.
 lead: I borrowed *(ehem, stole)* some starter code for this site.
 description: How I used Vite's import(*) functions to improve the editing of this blog.
-layout: blog
 author: Mark Jones
 # thumbnail: $lib/images/programming/color-palette-shade-generator-thumbnail.png
 tags:
@@ -16,11 +15,11 @@ tags:
   - Vite
 ---
 
-I find Svelte a compelling App development platform and wanted to gain experience with it so *why not build this site with SvelteKit?* 
+I find Svelte a compelling App development platform and wanted to gain experience with it so _why not build this site with SvelteKit?_
 
 ## Starter Code?
 
-Starting from scratch felt very daunting so instead I borrowed a full featured blog code from Markus Hatvan <small>*(which he's since removed from GitHub)*</small>. I immediately made a number of modifications to the code, adding a few components and changing the theme but the *core of how it worked was inherited.*
+Starting from scratch felt very daunting so instead I borrowed a full featured blog code from Markus Hatvan <small>_(which he's since removed from GitHub)_</small>. I immediately made a number of modifications to the code, adding a few components and changing the theme but the _core of how it worked was inherited._
 
 ## My Modifications
 
@@ -29,7 +28,7 @@ Starting from scratch felt very daunting so instead I borrowed a full featured b
 - ➕🔼 Back To Top button (also uses Headroom)
 - ➕👋💬 Utterances comments for blog posts
 - ➕🌓☀️ Dark Mode
-- ➕🔁 HMR Posts Reload *(new)*
+- ➕🔁 HMR Posts Reload _(new)_
 
 ## Thanks to RodneyLab for MDsveX Starter
 
@@ -41,5 +40,4 @@ By using Vite's `import(../posts/${slug}.svx)` and `import.meta.glob(../posts/*.
 
 ## Previously it Used a JSON Endpoint and Fetch
 
-Using a `JSON` endpoint loaded via `fetch`, it *required restarting Svelte entirely* to see any edits to blog posts. One of my favorite features of Svelte is how quickly it shows changes. Vite's HMR is magic to work with. It really makes the *otherwise tidious* front end work *a pleasure.* It's immensely helpful to see immediate results, even to *simple content edits*. Otherwise all edits to components, theme and design reloaded instantly via HMR. Clearly this wasn't a problem with Svelte, but how the blog entries were loaded.
-
+Using a `JSON` endpoint loaded via `fetch`, it _required restarting Svelte entirely_ to see any edits to blog posts. One of my favorite features of Svelte is how quickly it shows changes. Vite's HMR is magic to work with. It really makes the _otherwise tidious_ front end work _a pleasure._ It's immensely helpful to see immediate results, even to _simple content edits_. Otherwise all edits to components, theme and design reloaded instantly via HMR. Clearly this wasn't a problem with Svelte, but how the blog entries were loaded.

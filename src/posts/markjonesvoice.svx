@@ -6,7 +6,6 @@ category: Portfolio
 creationDate: '2021-04-04'
 excerpt: WindiCSS themed Svelte/Vite WebApp
 lead: Using a similar tech stack to this site, App includes Instant Quote, uses Cloud Functions and WindiCSS
-layout: blog
 author: Mark Jones
 thumbnail: $lib/images/portfolio/markjonesvoice-thumbnail.jpg
 site_url: https://mjv.taocode.com

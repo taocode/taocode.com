@@ -125,8 +125,13 @@ h6 {
   @apply mb-0;
 }
 
-.mj pre[class*='language-'] {
+/* The typography plugin styles every <pre>; give code blocks the theme back. */
+.mj pre.twinkleplop {
   margin: 16px 0 32px 0 !important;
+  padding: 1em;
+  font-size: 1em;
+  line-height: 1.5;
+  background-color: var(--twp-background);
 }
 
 .mj td,

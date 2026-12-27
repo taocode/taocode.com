@@ -20,23 +20,23 @@ tags:
 
 [OK Chore](https://okchore.com) is a shared list for a household. It answers two questions: does this need doing, and did someone already do it?
 
-A task is OK, then due, then past due. You do it, you log it, and the clock starts again from when it was *actually* done. That is the whole idea, and I wanted it to be clean, quick, and nice to look at.
+A task is OK, then due, then past due. You do it, you log it, and the clock starts again from when it was _actually_ done. That is the whole idea, and I wanted it to be clean, quick, and nice to look at.
 
 ## Nobody gets assigned
 
 Most chore apps start with whose job it is. I did not want that. Once a chore belongs to one person, everybody else can stop seeing it, and when it is late, it is somebody's fault.
 
-So in OK Chore you can't assign a task to anyone. What you can do is tap **I've got it**. Your face shows up on the task, everyone sees it is covered, and two people don't both drive to the store for cat litter. If you don't get to it, the offer quietly fades after a few hours. Nobody gets a report about it.
+So in OK Chore you can't assign a task to anyone. What you can do is tap *I've got it*. Your face shows up on the task, everyone sees it is covered, and two people don't both drive to the store for cat litter. If you don't get to it, the offer quietly fades after a few hours. Nobody gets a report about it.
 
 Tasks can be past due here. People can't.
 
 ## No points, no penalties
 
-We had points in the plan, and even payouts for the kids. We took them out before building them. Put a price on a chore and the question stops being "what does the house need?" and turns into "what's it worth?" Now you have a boss and some workers, and you *live* there.
+We had points in the plan, and even payouts for the kids. We took them out before building them. Put a price on a chore and the question stops being "what does the house need?" and turns into "what's it worth?" Now you have a boss and some workers, and you _live_ there.
 
 There are no streaks and no leaderboard either. Skip a busy weekend and nothing wilts, shrinks, or looks sad at you.
 
-What there is instead is **thank you**. Someone cleans the litter box, you tap, and they get a heart, a flower, some fruit, or a gold star. It is a small thing. It is also the thing I would most like to see more of in any house.
+What there is instead is *thank you*. Someone cleans the litter box, you tap, and they get a heart, a flower, some fruit, or a gold star. It is a small thing. It is also the thing I would most like to see more of in any house.
 
 My favorite part is how fast it goes around. Someone logs a chore, and every open screen in the house updates right then. No refresh, no waiting. A little message pops up to say who did what, and the thank-you button is right there on it. It feels like magic, and I helped build it.
 
@@ -58,18 +58,18 @@ It is a completely ridiculous reward for working together, and I want to see eve
 
 I needed a few faces for the "I've got it" button. There are now ninety-six characters from eight worlds. A ninth, Aviaria, is still a concept: a world of sky and birds that Claude and I will design together when we get to it.
 
-Every one has a name, and the names were *a lot* of work. Claude would suggest some. I would carry them over to Gemini, argue about them there, and come back with one. Claude only ever saw the winner. Behind most names were another four to six rounds with Gemini, and the long ones went to about fifteen. For *each name.*
+Every one has a name, and the names were _a lot_ of work. Claude would suggest some. I would carry them over to Gemini, argue about them there, and come back with one. Claude only ever saw the winner. Behind most names were another four to six rounds with Gemini, and the long ones went to about fifteen. For _each name._
 
 I regret nothing. A few of my favorite results:
 
-- **Shelby**, a tortoise named after a very fast car. Will be there shortly.
-- **Wormsworth**, a worm and a poet. Wandered lonely as a clod.
-- **Ingrid**, an iceberg. There is more to it than you can see.
-- **Fib**, a nautilus, short for Fibonacci. Each story is as long as the last two put together.
-- **Thad and Stu**, a toad and the toadstool it sits on. Say it quickly.
-- **Pudding**, a pug who works at the cat café. Says "meow." Says it as a word.
+- *Shelby*, a tortoise named after a very fast car. Will be there shortly.
+- *Wormsworth*, a worm and a poet. Wandered lonely as a clod.
+- *Ingrid*, an iceberg. There is more to it than you can see.
+- *Fib*, a nautilus, short for Fibonacci. Each story is as long as the last two put together.
+- *Thad and Stu*, a toad and the toadstool it sits on. Say it quickly.
+- *Pudding*, a pug who works at the cat café. Says "meow." Says it as a word.
 
-And there is **Percy**, a penguin who is lost in every world but one, and quite sure it is blending in.
+And there is *Percy*, a penguin who is lost in every world but one, and quite sure it is blending in.
 
 ![A sketch of the cat café in Felinia: cats at the counter and on the shelves, a giant ball of purple yarn, and a penguin wearing cat ears in a cardboard box](/images/ok-chore-cat-cafe.webp)
 
@@ -95,4 +95,4 @@ The fun never gets in the way. The tasks are always first, and the picture sits 
 
 I did not draw this by hand, and I did not do it alone. Claude drew it and built most of it with me, and I chose, nudged, and said "not yet" a lot. That story, including twenty rounds on the icon, is in [the post before this one](/blog/moving-from-cursor-to-claude).
 
-What I wanted was a chore list that feels like people looking after a place together. If it also gets you to scrub the cat fountain because you *have* to know what is under the tarp, that is OK.
+What I wanted was a chore list that feels like people looking after a place together. If it also gets you to scrub the cat fountain because you _have_ to know what is under the tarp, that is OK.

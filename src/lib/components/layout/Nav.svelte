@@ -1,6 +1,5 @@
 <script lang="ts">
   import Icon from '@iconify/svelte';
-  import ClickOutside from 'svelte-click-outside';
   import TaocodeLogo from '../svg/TaocodeLogo.svelte';
 
   import ToTop from './ToTop.svelte';
@@ -14,10 +13,17 @@
 
   let { darkMode = $bindable(false) }: Props = $props();
 
+  let hamburger: HTMLDivElement;
+  const closeOnOutsideClick = (event: MouseEvent) => {
+    if (!hamburger.contains(event.target as Node)) open = false;
+  };
+
   const toggleHamburgerMenu = () => {
     open = !open;
   };
 </script>
+
+<svelte:window onclick={closeOnOutsideClick} />
 
 <div id="top" hidden></div>
 
@@ -38,24 +44,24 @@
           class="mr-2 flex-grow text-right md:absolute md:right-0 md:flex-none">
           <DarkModeToggle bind:enabled={darkMode} />
         </div>
-        <div class="ml-auto flex-shrink md:hidden">
-          <ClickOutside on:clickoutside={() => (open = false)}>
-            <button
-              class="flex items-center rounded border border-green-500 bg-green-500 px-2 py-1
+        <div class="ml-auto flex-shrink md:hidden" bind:this={hamburger}>
+          <button
+            class="flex items-center rounded border border-green-500 bg-green-500 px-2 py-1
           text-black
           hover:border-green-400 hover:bg-green-400"
-              aria-label="Hamburger menu"
-              onclick={toggleHamburgerMenu}>
-              <div class="icon">
-                <Icon icon="fa6-solid:bars" />
-              </div>
-            </button>
-          </ClickOutside>
+            aria-label="Hamburger menu"
+            onclick={toggleHamburgerMenu}>
+            <div class="icon">
+              <Icon icon="fa6-solid:bars" />
+            </div>
+          </button>
         </div>
         <nav
           aria-label="Header navigation"
-          class:hidden={!open}
-          class="ml-auto w-full md:mr-4 md:flex md:w-auto">
+          class={[
+            'ml-auto w-full md:mr-4 md:flex md:w-auto',
+            !open && 'hidden',
+          ]}>
           <a
             data-sveltekit-prefetch
             href="/about"

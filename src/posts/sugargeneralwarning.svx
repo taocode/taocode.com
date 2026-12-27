@@ -6,7 +6,6 @@ published: 2021-07-02T09:20:00Z
 category: 'Portfolio'
 excerpt: Sugar has its health detriments, learn more about responsible sugar consumption.
 lead: Built with SvelteKit, Tailwind working with ShareThis.
-layout: blog
 author: Mark Jones
 site_url: https://SugarGeneralWarning.com
 thumbnail: $lib/images/portfolio/sugargeneralwarning-thumbnail.jpg
@@ -24,9 +23,9 @@ My friend and I got to talking about how sugar should have a warning label like 
 ## Goals
 
 1. Communicate a warning about sugar and your health
-1. Provide references and backing information
-1. Allow visitors to easily share
-1. Guerilla marketing - add stickers to sugar-laiden products in your local market
+2. Provide references and backing information
+3. Allow visitors to easily share
+4. Guerilla marketing - add stickers to sugar-laiden products in your local market
 
 ## Tech Stack Explorations
 
@@ -34,11 +33,11 @@ This site became an inquiry into delivering roughly the same thing via a static 
 
 ### Eleventy (11ty)
 
-The Sugar General Warning site started as an 11ty experiment but as similar as 11ty is to Hugo, I've never quite got the knack of it. Hugo has generally been faster. When I started to rework/update I found problems with 11ty and explored a few static site compatible app frameworks instead. I'm personally more interested in App development but this site doesn't really require or even need any App features. But still, if I can learn more Vue or Svelte while working on my own project, *why not?*
+The Sugar General Warning site started as an 11ty experiment but as similar as 11ty is to Hugo, I've never quite got the knack of it. Hugo has generally been faster. When I started to rework/update I found problems with 11ty and explored a few static site compatible app frameworks instead. I'm personally more interested in App development but this site doesn't really require or even need any App features. But still, if I can learn more Vue or Svelte while working on my own project, _why not?_
 
 ### VitePress
 
-I got pretty excited about the Vue direction, especially [VitePress](https://vitepress.vuejs.org/) and basically started with their documentation site to explore it. It's *very fast* and slick but my use case wasn't exactly its target: documentation sites, so I ended up removing some extra stuff. Ultimately Vue added a bit over 200Kb to the build. A modest overhead for what it does and provides but if I'm going the App direction and don't really *require* any actual App behaviors, why add that overhead?
+I got pretty excited about the Vue direction, especially [VitePress](https://vitepress.vuejs.org/) and basically started with their documentation site to explore it. It's _very fast_ and slick but my use case wasn't exactly its target: documentation sites, so I ended up removing some extra stuff. Ultimately Vue added a bit over 200Kb to the build. A modest overhead for what it does and provides but if I'm going the App direction and don't really _require_ any actual App behaviors, why add that overhead?
 
 ### SvelteKit
 
@@ -46,7 +45,7 @@ I got pretty excited about the Vue direction, especially [VitePress](https://vit
 
 ## Was the Appification Worth it?
 
-Given that this site uses basically zero App features aside from faster navigation, ***is it worth it for slightly faster navigation?*** Maybe not exactly for this site but I find the overhead acceptable and the developer experience is much faster, similar VitePress, which goes a long way towards working on it being more fun than 11ty which was slower for basically all edits and start up with how I had it configured and I never really groked it.
+Given that this site uses basically zero App features aside from faster navigation, _*is it worth it for slightly faster navigation?*_ Maybe not exactly for this site but I find the overhead acceptable and the developer experience is much faster, similar VitePress, which goes a long way towards working on it being more fun than 11ty which was slower for basically all edits and start up with how I had it configured and I never really groked it.
 
 Also, [ShareThis](https://sharethis.com/) required [reinitialization on SPA navigation](https://sharethis.com/support/guides/reinitialize-sharethis-buttons-specific-sharing-parameters/) since the browser is no longer reloading the page like it does with a static site. So that was a bit more work to test and get to work correctly within the SPA, but ultimately it may reduce some network delays, latency and eventually save a little bandwidth?
 

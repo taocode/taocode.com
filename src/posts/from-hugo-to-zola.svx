@@ -30,7 +30,7 @@ Tailwind CSS was a little slow before but Rust based v4 is now blazingly fast. S
 
 ## A fifth of the build, and then the rest of CI
 
-Zola builds the site in roughly a fifth of the time Hugo took. I like that number. It is also a small slice of the real wait. For these sites with &lt;99 pages Hugo build: &gt;600ms and Zola &lt;200ms.
+Zola builds the site in roughly a fifth of the time Hugo took. I like that number. It is also a small slice of the real wait. For these sites with <99 pages Hugo build: >600ms and Zola <200ms.
 
 The GitHub Action that ships the site still spends most of its time on the other steps: dependencies, CSS, JavaScript, the search index, deploy. Those take about as long as they did before. The generator got quicker. End to end, the pipeline feels about the same.
 

@@ -43,13 +43,20 @@ Optional (used by the index): `lead`, `thumbnail`, `cover`, `site_url`, `descrip
 - `hidden: true` — omitted even in dev.
 - `follows`: slug of the post this one continues. The earlier post lists it under Follow-ups. One slug. Drafts are omitted from that list in production.
 
-Ignore leftover `layout: blog` and `author:` on older posts. MDSVEX layout is `post` in `vite.config.ts`; author is not read from frontmatter.
+Ignore leftover `author:` on older posts; it is not read from frontmatter. Do not add `layout:` or `template:`; no MDSVEX template is configured.
 
 `published:` as a datetime is unused; `creationDate` is parsed into `Post.published`.
 
 ## Body
 
 Markdown in `.svx`. Svelte components work. Double quotes inside an image's alt text break the build. Internal links: `/blog/other-slug`. Sort order: newest `creationDate` first.
+
+mdsvex 1.x is not CommonMark:
+
+- `*bold*` and `_italic_`. A single asterisk is **bold**, and `**two**` nests bold inside bold.
+- Smart punctuation is on: `--` is an en dash, `---` an em dash.
+- Links to other sites get `rel="nofollow"` (`@mdsvex/plugin-external-links` in `vite.config.ts`).
+- Code fences are highlighted by twinkleplop; the theme is imported in `src/routes/+layout.svelte`.
 
 Voice: first person, practical, a bit playful. Match nearby posts in the same category rather than inventing a house style.
 

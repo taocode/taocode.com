@@ -13,11 +13,11 @@ tags:
   - static site
 ---
 
-I'm impatient. I want things to run fast enough that I don't have time to wonder *what's taking so long?*
+I'm impatient. I want things to run fast enough that I don't have time to wonder _what's taking so long?_
 
 After all, if it's just a few pages, why would it take nearly 10 minutes to build?
 
-I've 
+I've
 
 ### Laziness Rules!
 
@@ -29,11 +29,11 @@ With the ability to create a custom theme by setting up a few colors and otherwi
 
 I'm a fan of the shorthand class naming convention and there's always room to extend the theme as needed by adding custom abstractions.
 
-Bottom line: Tailwind saves me time, *except when it doesn't...*
+Bottom line: Tailwind saves me time, _except when it doesn't..._
 
 ### Why WindiCSS
 
-I was experiencing 20+ second wait on starting the dev site. While not bad, every theme level CSS edit had 
+I was experiencing 20+ second wait on starting the dev site. While not bad, every theme level CSS edit had
 
 ### What Apps/SSGs have I sampled?
 
@@ -41,4 +41,3 @@ I was experiencing 20+ second wait on starting the dev site. While not bad, ever
   I never got Gatsby set up properly. I tried. It was slow to start even before adding Tailwind. I moved on.
 - 11ty<br>
   I wanted to love 11ty but it was slower than Hugo to build and troubling
-

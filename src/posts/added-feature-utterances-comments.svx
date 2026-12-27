@@ -27,16 +27,17 @@ While staticman appeals to the freegan in me, the set up requires more than Utte
 
 ## References
 
-- https://averagelinuxuser.com/static-website-commenting/
+- <https://averagelinuxuser.com/static-website-commenting/>
 
 ## Why Utterances?
 
-The topics in this blog are generally of interest to other developers *likely on GitHub*, [utteranc.es](https://utteranc.es) just makes that super easy.
+The topics in this blog are generally of interest to other developers _likely on GitHub_, [utteranc.es](https://utteranc.es) just makes that super easy.
 
 ## Adapt Utterances Code to Svelte Component
 
 ### Utterances code
-``` html
+
+```html
 <script src="https://utteranc.es/client.js"
     repo="[user/repo]"
     issue-term="pathname"
@@ -49,7 +50,7 @@ The topics in this blog are generally of interest to other developers *likely on
 
 ### As a Svelte Component
 
-``` html
+```html
 // $lib/CommentsUtterances.svelte
 <script>
 import { onMount } from 'svelte';
@@ -68,8 +69,8 @@ onMount(() => {
 <div id="utterances"></div>
 ```
 
-`theme="preferred-color-scheme"` magically observes your system preference. 
+`theme="preferred-color-scheme"` magically observes your system preference.
 
 ## What do you think?
 
-Now you can tell me! Scroll passed the `share widget` and give me clue! *Or better,* use the `share widget` *and add a comment below*.
+Now you can tell me! Scroll passed the `share widget` and give me clue! _Or better,_ use the `share widget` _and add a comment below_.

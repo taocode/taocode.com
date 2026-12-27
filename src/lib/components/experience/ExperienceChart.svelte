@@ -36,12 +36,17 @@
 
 <div class="chart mx-auto -mt-3 max-w-screen-sm lg:-mt-10 lg:pl-3">
   <button
-    class="overview my-2 rounded px-2 py-1 font-display text-sm uppercase"
-    class:activated={currentChild}
-    onclick={showOverview}>Overview</button>
+    class={[
+      'overview my-2 rounded px-2 py-1 font-display text-sm uppercase',
+      currentChild && 'activated',
+    ]}
+    onclick={showOverview}>
+    Overview
+  </button>
   {#if currentChild}
-    <span transition:fade|global class="inline-block px-2 font-display text-sm"
-      >{currentChild}</span>
+    <span transition:fade|global class="inline-block px-2 font-display text-sm">
+      {currentChild}
+    </span>
   {/if}
   <Pancake.Chart x1={0} x2={max} y1={dChildren.length - 0.5} y2={-0.5}>
     <Pancake.Grid horizontal count={dChildren.length}>
@@ -61,10 +66,11 @@
       {#each stack.values as d, n (dChildren[n].name)}
         <Pancake.Box x1={d.start} x2={d.end} y1={n - 0.5} y2={n + 0.5}>
           <button
-            class="experience box absolute left-0 py-2 pl-2 opacity-80 transition
-           duration-150 hover:opacity-100"
+            class={[
+              'experience box absolute left-0 py-2 pl-2 opacity-80 transition duration-150 hover:opacity-100',
+              dChildren[n].children && 'has-children',
+            ]}
             disabled={!dChildren[n].children}
-            class:has-children={dChildren[n].children}
             title={barTitle(dChildren[n])}
             onclick={() => showChild(n)}></button>
         </Pancake.Box>

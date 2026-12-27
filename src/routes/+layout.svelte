@@ -10,7 +10,7 @@
 
   import '../app.css';
   import '#lib/assets/css/global.css';
-  import 'prismjs/themes/prism-tomorrow.css';
+  import '@twinkleplop/theme-atom-one/dark';
 
   let {
     children,

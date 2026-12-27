@@ -16,7 +16,7 @@ tags:
 
 Have you ever muttered under your breath at the stupid website whose fixed header takes up WAY TOO MUCH SPACE!? _I have._
 
-## Hide that _S#*t!_
+## Hide that _S#\*t!_
 
 The act of scrolling down a page is an indication that you're interested in the content, so why not make that easier for the visitor by hiding distractions?
 
@@ -34,7 +34,7 @@ I've released this as a public NPM package to make it much easier to use in othe
 
 Although I've used many packages from NPM, I'd not yet made any attempt to publish my own. It's not really difficult but I couldn't find a way to publish an updated version directly from the code I forked from [Thomas Collardeau](https://github.com/collardeau) because the package production in SvelteKit changed since [Thomas's code](https://github.com/collardeau/svelte-headroom) was released with related version updates to Svelte and the introduction of SvelteKit.
 
-I read [SvelteKit Packaging](https://kit.svelte.dev/docs/packaging) to learn the current advised way of creating a package for Svelte. Basically, put your component in the `$lib` folder and use `/src/routes/+page.svelte` to develop. ___Brilliant!___
+I read [SvelteKit Packaging](https://kit.svelte.dev/docs/packaging) to learn the current advised way of creating a package for Svelte. Basically, put your component in the `$lib` folder and use `/src/routes/+page.svelte` to develop. _*Brilliant!*_
 
 The command `svelte-package` spits out the package to the `./package/` folder and that can be published to NPM, Github packages or otherwise.
 
@@ -50,7 +50,7 @@ I inspected the package and discovered that I needed to make some adjustments to
 
 I didn't want to manage versioning (version number, changelog, release notes) by hand so I decided to use  [Semantic Release](https://semantic-release.gitbook.io/semantic-release/) to manage versioning for me.
 
-### Conventional Commit 
+### Conventional Commit
 
 I've been using [Conventional Commit message format](https://www.conventionalcommits.org/en/v1.0.0/) for a few years. I've used git for much longer but my projects haven't often had multiple contributors so it been a discipline that I started to adopt looking towards the future with tooling such as Semantic Release and greater ease of collaboration.
 
@@ -60,7 +60,7 @@ The message format makes sense to me and I really like that automation can manag
 
 I've been familiar with GitHub Actions for automated build and deploy of [Hugo](https://gohugo.io/) sites and figured I could sort out the details to publish this Svelte package.
 
-After adding the NPM_TOKEN secret to the GitHub repository, I found that I only needed to add `working-directory: package` to the `Release` step (`run: npx semantic-release`) after the `npm install` and `npm run build` commands. See [release.yml](https://github.com/taocode/svelte-headroom/blob/master/.github/workflows/release.yml) for the workflow that worked for me.
+After adding the NPM\_TOKEN secret to the GitHub repository, I found that I only needed to add `working-directory: package` to the `Release` step (`run: npx semantic-release`) after the `npm install` and `npm run build` commands. See [release.yml](https://github.com/taocode/svelte-headroom/blob/master/.github/workflows/release.yml) for the workflow that worked for me.
 
 ## README Maintenance Woes
 
@@ -72,5 +72,4 @@ Similar to how this blog works, I reduced my README to 1 file by using [mdsvex](
 
 This started in the root of the repository (/README.md), which also becomes the package README, but it looked bad on GitHub and NPM because I used extended markdown for heading IDs: `### This Heading {#heading-id}`.
 
-Using `replaceAll(/ \{#.*\}/g,'')` on the /src/_README.md (the new master readme) handily cleans out the extend syntax on the headings. This runs on every `npm run build`, keeping it in-sync.
-
+Using `replaceAll(/ \{#.*\}/g,'')` on the /src/\_README.md (the new master readme) handily cleans out the extend syntax on the headings. This runs on every `npm run build`, keeping it in-sync.

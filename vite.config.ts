@@ -1,14 +1,7 @@
 import { mdsvex } from 'mdsvex';
+import { external_links } from '@mdsvex/plugin-external-links';
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import rehypePrism from 'rehype-prism-plus';
-import Prism from 'prismjs';
-import 'prismjs/components/prism-markup.js';
-import 'prismjs/components/prism-css.js';
-import 'prismjs/components/prism-clike.js';
-import 'prismjs/components/prism-javascript.js';
-import 'prismjs/components/prism-typescript.js';
-import 'prismjs/components/prism-json.js';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
@@ -97,28 +90,18 @@ function iconifySubsetPlugin(): Plugin {
   };
 }
 
-globalThis.Prism = Prism;
-
-const extensions = ['.svelte', '.svx'];
-
 export default defineConfig({
   plugins: [
     iconifySubsetPlugin(),
     tailwindcss(),
     enhancedImages(),
+    mdsvex({
+      extensions: ['.svx'],
+      smart_punctuation: true,
+      plugins: [external_links({ rel: ['nofollow'] })],
+    }),
     sveltekit({
-      preprocess: [
-        vitePreprocess(),
-        mdsvex({
-          extensions: ['.svx'],
-          layout: { post: './src/lib/layouts/post.svx' },
-          highlight: { alias: { js: 'javascript', ts: 'typescript' } },
-          // rehype-prism-plus is untyped against mdsvex's unified Plugin type.
-          // This lived in untyped svelte.config.js before the Kit 3 move.
-          rehypePlugins: [[rehypePrism, { ignoreMissing: true }] as never],
-        }),
-      ],
-      extensions,
+      preprocess: [vitePreprocess()],
       adapter: adapter({
         pages: 'build',
         assets: 'build',
