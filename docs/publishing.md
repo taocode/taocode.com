@@ -49,7 +49,7 @@ Ignore leftover `author:` on older posts; it is not read from frontmatter. Do no
 
 ## Body
 
-Markdown in `.svx`. Svelte components work. Double quotes inside an image's alt text break the build. Internal links: `/blog/other-slug`. Sort order: newest `creationDate` first.
+Markdown in `.svx`. Svelte components work. Internal links: `/blog/other-slug`. Sort order: newest `creationDate` first.
 
 mdsvex 1.x is not CommonMark:
 
