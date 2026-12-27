@@ -86,15 +86,6 @@ Unpublished work, newest ideas mixed with older threads. Order is not a release 
 - Site chrome: none required
 - Notes: Custom theme engine in the Skeleton UI color/token spirit, but designed to serialize to JSON so the entire style can load from JSON into a realized theme. Theme studio to edit settings and block properties. BidSquare frontend; same **IP** rule as the Rust post.
 
-### MedTimeLog.com v2.0
-
-- Status: idea
-- Category: Portfolio
-- Slug:
-- Related: [`resurrecting-this-blog-with-cursor`](../src/posts/resurrecting-this-blog-with-cursor.svx); [`moving-from-cursor-to-claude`](../src/posts/moving-from-cursor-to-claude.svx); pipeline item *Branching into Rust (and a fast API)*
-- Site chrome: [`CurrentProjects.svelte`](../src/lib/components/content/CurrentProjects.svelte) updated 2026-12-25 to Rust and SQLite; GitHub link removed while the repo is private.
-- Notes: v2 planned and built with Cursor on Supabase; moved with Claude to one Rust binary with embedded SQLite (first Rust commit 2026-12-06, serving medtimelog.com 2026-12-11). Lead with the product: cooldown sets, vaccines, sharing. Speed story, from the commits: 18 MB of dose history per homepage load (`be73abd`), 34 requests and a double load on the recipient page (`49765e3`), a second refresh after every dose (`1ffdd08`). Under 30 MB of memory on average. Privacy wording: say names, dosages and medication notes are encrypted in the browser, matching the app's Privacy page, not "full E2EE"; schedule instructions and refill notes are not encrypted.
-
 ### Amber Ferenz — interactive works search
 
 - Status: idea
@@ -131,6 +122,7 @@ Newest first. URL: `/blog/{slug}`
 
 | Date | Category | Title | Slug | File |
 |------|----------|-------|------|------|
+| 2026-12-27 | Portfolio | MedTimeLog: Thirteen Eye Drops a Day | `medtimelog` | [`src/posts/medtimelog.svx`](../src/posts/medtimelog.svx) |
 | 2026-12-25 | Portfolio | OK Chore: "I've Got It" Instead of "You Do It" | `ok-chore` | [`src/posts/ok-chore.svx`](../src/posts/ok-chore.svx) |
 | 2026-12-25 | Programming | Moving from Cursor to Claude | `moving-from-cursor-to-claude` | [`src/posts/moving-from-cursor-to-claude.svx`](../src/posts/moving-from-cursor-to-claude.svx) |
 | 2026-09-07 | Programming | Resurrecting This Blog with Cursor | `resurrecting-this-blog-with-cursor` | [`src/posts/resurrecting-this-blog-with-cursor.svx`](../src/posts/resurrecting-this-blog-with-cursor.svx) |

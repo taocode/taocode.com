@@ -1,0 +1,115 @@
+---
+title: 'MedTimeLog: Thirteen Eye Drops a Day'
+slug: 'medtimelog'
+creationDate: '2026-12-27'
+category: 'Portfolio'
+excerpt: 'One of our cats has glaucoma and needed thirteen eye drops a day. So I built a shared medication log, and then I had to learn what "private" really means.'
+lead: It started with a cat, a lot of tiny bottles, and one question. Did you already do it?
+thumbnail: '$lib/images/portfolio/medtimelog-thumbnail.jpg'
+site_url: https://medtimelog.com
+follows: moving-from-cursor-to-claude
+tags:
+  - MedTimeLog
+  - Privacy
+  - Encryption
+  - Cats
+  - Svelte
+  - Rust
+---
+
+Lenny is one of our cats. He has glaucoma, and at one point he needed **thirteen eye drops a day**.
+
+They were not all the same drop, and they could not all go in at once. My partner and I both look after him, so on top of "is it time?" there was always "did you already do it?" Guess wrong one way and he misses a dose. Guess wrong the other way and he gets it twice.
+
+So I built [MedTimeLog](https://medtimelog.com). It shows what is due next, what was given, and who gave it.
+
+## Tap, and it's logged
+
+The home page is a short list of what is due soon, for everyone you look after. Cats, kids, parents, you.
+
+![A list of dose buttons for a sample household: one ringed in red because it is 13 minutes late, one in orange, one with a dashed outline that says after Metformin, and three that are due later](/images/medtimelog-due-next.webp)
+
+A green ring means it is time. Yellow, then red, means it is getting late. You tap one, a short countdown runs, and it is saved. Everyone who shares in the care sees it right away.
+
+The countdown is there for thumbs. You have a cat under one arm and a bottle in your other hand, and you tap the drop you *didn't* just give. Right cat, wrong bottle. So you cancel, tap the right one, and nobody ever has to know. The log only hears about the drop that went in the eye.
+
+You can also mark a dose skipped or missed. That matters as much as the ones you gave, because the next person needs to know what *happened*, not what was planned.
+
+## Five minutes between drops
+
+Put two eye drops in back to back and the second can wash out the first. So you wait about five minutes, and then you forget which one you were waiting for, because there is a cat involved.
+
+That is what **cooldown sets** are for. Group the medications that need space between them, and logging one starts a countdown on the others. If the order matters, like a pill that has to come before another pill, it can do that too.
+
+It warns you if you are early. It never stops you. The app does not know what your vet just told you on the phone, and you do.
+
+## Every third day
+
+Most of what we log is for Lenny, but he is not the only one. **Empurror Christmas Mittens** gets azithromycin every third day.
+
+That sounds easier than thirteen drops a day. It is not. Every day has a rhythm, and so does every Monday. Every third day has nothing to hang on to. It is Tuesday, then Friday, then Monday, and if one dose slips, whatever you wrote on the calendar is wrong from then on.
+
+So MedTimeLog counts from the last dose that was *actually given*. If it goes in a day late, the next one moves with it, and nobody has to redo the math.
+
+If that sounds familiar, it is the same idea [OK Chore](/blog/ok-chore) is built on: what matters is when it was last done. The cats are in both, too. In OK Chore they work at The Nip & Nap cat café in the Felinia world under other names. Lenny is **Lefty**, who runs the counter, and Empurror is **Purrfect**, the proprietor.
+
+## Then this post found two bugs
+
+I was happy with that last section. Then Claude checked it against the code, and it was only half true.
+
+Give the dose a day late and log it, and the next one does move. But if the day goes by and *nobody* gives it, MedTimeLog lets go of it at midnight. The missed dose drops off the list, and the next one it shows is three days further on. That is six days between doses that should be three days apart, and nothing on the screen says so.
+
+That is not a small bug. The day you forget is the day you need the app most.
+
+The rule should be simple: if it was due and he didn't get it, it stays past due until he does.
+
+Fixing that one turned up its little cousin. Say a dose is due at 10 at night and you get to it at ten past midnight. You are two hours late, which happens. But to the app it was already tomorrow, and last night's dose was gone from the list. You could log it and have it not match up with the dose it was for, or you could fudge the time and say you gave it before midnight.
+
+A log that makes you fib is not much of a log. So now last night's dose stays on the list until you are closer to the next one than to the one you missed. A 10 PM daily dose hangs around until 10 in the morning. You log it at 12:10, it *says* 12:10, and it still counts as last night's.
+
+They are different bugs with the same mistake underneath: the app thought a day was over because the clock said so. People giving medicine at midnight do not think that way.
+
+Both fixes went in the same day. One piece is left: the *reminders* for an "every N days" dose still go quiet after the day it was due. The list will hold on to it, but your phone will not keep nagging you yet.
+
+I could have quietly fixed these and left this part out. But I only found them because I tried to tell you how well it worked.
+
+## Shots, sitters, and spreadsheets
+
+It has grown a bit since then:
+
+- **Sharing.** Invite family, a pet sitter, or a nurse. They can just look, or log doses, or change things, for everything or for a single medication.
+- **Vaccines.** What was given and when the next one is due, for people, dogs, and cats.
+- **Supplies.** If you want, it counts down what is left in the bottle, so you find out before it is empty.
+- **Export.** We have more than two years of eye drops in there, and it all comes out as a spreadsheet if you want to look for patterns.
+
+There is no AI inside it. If you have a vet's printout full of vaccine dates, you can give it to the chat AI you already use and paste the answer in. You check every row before it saves. The AI sees that document and the names you give it, not your records.
+
+## What "private" really means
+
+The first version was not private at all. It worked, we used it for over two years, and anybody who could open the database could have read it. That is one thing for a cat's eye drops, and quite another for a person's prescriptions.
+
+So I rebuilt it. Now names, dosages, and medication notes are encrypted in your browser before they are sent, with keys that only your passphrase opens.
+
+![The live demo on the Privacy page: a dose of Latanoprost, one drop, left eye, is typed in the top box, and the box below shows the scrambled text the server stores](/images/medtimelog-encrypt-demo.webp)
+
+It is tempting to stop there and write "we can't read your data" on the front page. It would not be true. The server has to know *when* a dose is due, or it could not remind you. It can see times, amounts, and who logged them. A few boxes you can type in, like schedule instructions and refill notes, are not encrypted yet.
+
+This month Claude and I wrote [a page that lists all of it](https://medtimelog.com/privacy), both what is locked and what is not. Writing it caught us out. To put a name in a reminder, the server was keeping a readable copy of names, and it was doing that for *everyone*. There was a setting for it, and it was off by default. Nothing was checking it.
+
+We fixed it before the page went up. Names in reminders are off now unless you turn them on, and the old copies were cleared.
+
+The reminders worked, so nothing looked broken. It took explaining the app in plain words to find it. If you make something that holds other people's information, write that page early.
+
+One more honest thing: if you lose your passphrase **and** your recovery codes, I can't get your data back. That is the price of me not having the keys.
+
+## Small on purpose
+
+In December MedTimeLog moved from Supabase and Firebase to one small program on one small server. It got a lot faster, partly because of the move and a lot because we found some embarrassing things to stop doing. I confessed to those in [the post about moving to Claude](/blog/moving-from-cursor-to-claude).
+
+## Try it on our cats
+
+You don't need an account to see how it feels. [The guide](https://medtimelog.com/guide) has a pretend household with working buttons: Lenny and his drops, Mittens and her antibiotics, and Ted, who has a complicated morning. Tap anything. Nothing is saved.
+
+It keeps the record and does the reminding. The medical advice is still your doctor's job, or your vet's.
+
+It started with one cat. If you are keeping medications straight for someone you love, I made it for you, too.
