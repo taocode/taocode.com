@@ -4,3 +4,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   svelte-preprocess: true
+
+# @tailwindcss/typography asks for exactly 6.0.10, which has two advisories.
+# Remove once typography asks for 6.1.6 or later.
+overrides:
+  postcss-selector-parser@6.0.10: 6.1.6
