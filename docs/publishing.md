@@ -39,7 +39,7 @@ Optional (used by the index): `lead`, `thumbnail`, `cover`, `site_url`, `descrip
 
 - `thumbnail`: `$lib/images/{programming|portfolio|life}/file.ext` — listing + post header. Put the file in that folder or it will not resolve.
 - `cover`: filename used as `https://www.taocode.com/{cover}` for social/SEO. Optional; site logo is the fallback. Several old posts set `cover` without a matching static file.
-- `draft: true` — omitted from production listings/feeds; visible in `vite dev`.
+- `draft: true` — omitted from production listings/feeds; visible in `vite dev`. **Not secret:** a pushed draft is readable in the public repo, and its text still ships in an unlinked JS chunk. Keep a draft uncommitted until it can be public.
 - `hidden: true` — omitted even in dev.
 - `follows`: slug of the post this one continues. The earlier post lists it under Follow-ups. One slug. Drafts are omitted from that list in production.
 
@@ -49,7 +49,7 @@ Ignore leftover `layout: blog` and `author:` on older posts. MDSVEX layout is `p
 
 ## Body
 
-Markdown in `.svx`. Svelte components work. Internal links: `/blog/other-slug`. Sort order: newest `creationDate` first.
+Markdown in `.svx`. Svelte components work. Double quotes inside an image's alt text break the build. Internal links: `/blog/other-slug`. Sort order: newest `creationDate` first.
 
 Voice: first person, practical, a bit playful. Match nearby posts in the same category rather than inventing a house style.
 
@@ -67,3 +67,5 @@ Copy and photos outside `src/posts` are separate. Tracker rows may list follow-u
 2. Required frontmatter present; category capitalized as above.
 3. Thumbnail file exists if `thumbnail` is set.
 4. [content.md](content.md): move the item from Pipeline to Published (or add a Published row).
+5. `pnpm build` passes.
+6. When Mark says to publish: commit on `live`, then `git push --atomic origin live live:main live:beta` and `git fetch . live:main live:beta`. Pushing `live` deploys www.taocode.com and pushing `beta` deploys beta.taocode.com, about a minute each. Check the live page afterwards.

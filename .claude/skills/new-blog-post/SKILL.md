@@ -42,6 +42,8 @@ Thumbnail path if needed: `$lib/images/{programming|portfolio|life}/filename.ext
 
 First person, practical, match recent posts in that category. Link related posts with `/blog/{slug}`. Cross-link tool/product posts as noted in the tracker (product leads; the AI tool is how, unless this **is** a tooling meta post such as the Cursor or Claude ones).
 
+Check every claim about an app against its code and its live version, not its docs or memory, and again right before publishing. The MedTimeLog post found two real bugs this way. If the app falls short, note it in that app's repo and tell Mark.
+
 ## Shipping
 
 When the user wants it public: drop `draft`, set today's `creationDate` if still a placeholder, move the row to **Published** in `docs/content.md`.
