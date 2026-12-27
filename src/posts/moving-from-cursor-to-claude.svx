@@ -3,7 +3,7 @@ title: 'Moving from Cursor to Claude'
 slug: 'moving-from-cursor-to-claude'
 creationDate: '2026-12-25'
 category: 'Programming'
-excerpt: 'Three weeks, two apps, one very small server. What Claude and I got wrong, what we fixed, and eighteen rounds of drawing one icon.'
+excerpt: 'Three weeks, two apps, one very small server. What Claude and I got wrong, what we fixed, and twenty rounds of drawing one icon.'
 lead: In September I wrote that Cursor brought this blog back. In December I moved to Claude, and the way I work changed again.
 follows: resurrecting-this-blog-with-cursor
 tags:
@@ -51,7 +51,7 @@ What I like is what happens next. We fix it, and then we write down *why* in a f
 
 That is also why switching tools was cheap. The notes about how each project works live in the project, in plain Markdown. Claude picked them up and kept going.
 
-## Eighteen rounds for one icon
+## Twenty rounds for one icon
 
 My favorite thing we made is small.
 
@@ -61,7 +61,11 @@ It is an O with a K inside it, and the top of the K is a check mark. It says OK,
 
 We did not start there. We started with a rope lasso and a check. Then a knotted rope, a horizon, a desert sunset, and a K lying on its back. Round twelve was the turn: what if it were as simple as a cattle brand? One color, one line weight. Six more rounds settled the letters and got the O sitting dead center, with the check running right off the edge.
 
-I could have drawn it myself, eventually. Claude would not have gotten there without me: it can draw three more versions before I finish my coffee, but it does not know which one makes me grin. Together we got there in about a day, and I love it.
+That was going to be the end of it. Two days after I published this, we went back for round nineteen, and it was worth it. The circle used to trim the end of the check. Now the check is straight, bigger, and *violating* the circle, in a delightful, eye-catching way. That really sells the check, and it makes the whole thing just a bit more iconic.
+
+Then the round one made all the others look trimmed, so of course there was a round twenty. Now the check keeps its full length and its square end everywhere. In a browser tab it breaks out past the circle. On an iPhone the whole check fits inside the rounded square. On Android the O shrank by about 8% to make room, so the tip lands right at the edge. Some phones crop tighter than that and will still trim it a little. I can live with that. I think.
+
+I could have drawn it myself, eventually. Claude would not have gotten there without me: it can draw three more versions before I finish my coffee, but it does not know which one makes me grin. Together we got most of the way there in about a day, then spent two more rounds on the end of one line, and I love it.
 
 ## What I learned
 

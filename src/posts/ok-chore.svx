@@ -93,6 +93,6 @@ Coming from another app? Your agent can help with that today: give it your old h
 
 The fun never gets in the way. The tasks are always first, and the picture sits below them.
 
-I did not draw this by hand, and I did not do it alone. Claude drew it and built most of it with me, and I chose, nudged, and said "not yet" a lot. That story, including eighteen rounds on the icon, is in [the post before this one](/blog/moving-from-cursor-to-claude).
+I did not draw this by hand, and I did not do it alone. Claude drew it and built most of it with me, and I chose, nudged, and said "not yet" a lot. That story, including twenty rounds on the icon, is in [the post before this one](/blog/moving-from-cursor-to-claude).
 
 What I wanted was a chore list that feels like people looking after a place together. If it also gets you to scrub the cat fountain because you *have* to know what is under the tarp, that is OK.
