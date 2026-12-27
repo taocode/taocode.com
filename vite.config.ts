@@ -112,5 +112,11 @@ export default defineConfig({
       version: { pollInterval: 0 },
     }),
   ],
-  server: { port: 5115 },
+  // Served at https://local.taocode.com by the Caddy in ../okchore/dev/Caddyfile.
+  server: {
+    host: '127.0.0.1',
+    port: 5115,
+    strictPort: true,
+    allowedHosts: ['local.taocode.com'],
+  },
 });

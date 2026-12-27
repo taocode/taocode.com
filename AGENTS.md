@@ -10,5 +10,6 @@ Personal site (SvelteKit, static adapter, Firebase Hosting). Read these instead 
 | Post files | `src/posts/{slug}.svx` — filename **must** equal `slug` |
 | Post metadata types | `src/lib/models/post.ts` |
 | Index / drafts | `src/lib/server/posts.ts` |
+| Local dev | `pnpm dev`, then https://local.taocode.com (HTTPS by OK Chore's Caddy container, `../okchore/dev/Caddyfile`) |
 
 Do not crawl `src/posts` to rebuild a catalog; use `docs/content.md`. Do not invent a CMS. BidSquare work: patterns and lessons only — no employer internals (see publishing.md).
