@@ -12,9 +12,15 @@
       creationDate?: string;
       cover?: string;
     };
+    /** Share tags for a page that is not a post. `image` is a path from the site root. */
+    pageInfo?: {
+      title?: string;
+      description?: string;
+      image?: string;
+    };
   }
 
-  let { blogPostInfo = {} }: Props = $props();
+  let { blogPostInfo = {}, pageInfo = {} }: Props = $props();
 
   const fallbackTitle = 'TAOCode - Web productions by Mark Jones';
   const fallbackDescription =
@@ -38,12 +44,18 @@
   ];
 
   const fullURL = $derived(`${baseURL}${page.url.pathname}`);
-  const socialTitle = $derived(blogPostInfo.title || fallbackTitle);
+  const socialTitle = $derived(
+    blogPostInfo.title || pageInfo.title || fallbackTitle,
+  );
   const socialDescription = $derived(
-    blogPostInfo.excerpt || fallbackDescription,
+    blogPostInfo.excerpt || pageInfo.description || fallbackDescription,
   );
   const socialImage = $derived(
-    blogPostInfo.cover ? `${baseURL}/${blogPostInfo.cover}` : siteLogo,
+    blogPostInfo.cover
+      ? `${baseURL}/${blogPostInfo.cover}`
+      : pageInfo.image
+        ? `${baseURL}${pageInfo.image}`
+        : siteLogo,
   );
   const isBlogDetailsPage = $derived(Object.keys(blogPostInfo).length > 0);
   const openGraphType = $derived(isBlogDetailsPage ? 'article' : 'website');

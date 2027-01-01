@@ -7,6 +7,8 @@
     description: string;
     techStack: string;
     websiteLink: string;
+    /** A page here about the project; the name links to it. */
+    pageLink?: string;
     githubLink?: string;
   }[] = [
     {
@@ -15,6 +17,7 @@
         'Shared household chore list with no assignments, points, or penalties.',
       techStack: 'Rust, Axum, SQLite, SvelteKit, Tailwind CSS, Skeleton UI',
       websiteLink: 'https://okchore.com',
+      pageLink: '/okchore',
     },
     {
       name: 'MedTimeLog',
@@ -46,7 +49,13 @@
     <div
       class="my-6 grid items-start gap-x-3 border-b border-gray-300 pb-3 md:grid-cols-[12rem_auto_minmax(0,1fr)]">
       <div class="flex items-center gap-3 md:contents">
-        <h3 class="project-name my-0 font-bold">{project.name}</h3>
+        <h3 class="project-name my-0 font-bold">
+          {#if project.pageLink}
+            <a href={project.pageLink}>{project.name}</a>
+          {:else}
+            {project.name}
+          {/if}
+        </h3>
         <div class="flex items-center gap-2">
           {#if project.websiteLink}
             <a
