@@ -69,17 +69,14 @@ h6 {
   }
 }
 
-.mj a {
+/* Text links only: links styled as buttons keep their own colors and get no
+   underline. :where() adds no specificity. */
+.mj a:where(:not(.btn, .btn-icon)) {
   @apply text-green-700;
 }
 
-.mj a:hover {
-  @apply text-green-800;
-}
-
-/* Underline text links, not links styled as buttons. :where() adds no specificity. */
 .mj a:where(:not(.btn, .btn-icon)):hover {
-  @apply underline;
+  @apply text-green-800 underline;
 }
 
 .mj h1 {
@@ -378,7 +375,7 @@ h6 {
   select {
     @apply bg-gray-800 text-gray-300 placeholder-gray-350;
   }
-  .mj a {
+  .mj a:where(:not(.btn, .btn-icon)) {
     @apply text-green-400;
     &:hover {
       @apply text-green-300;
