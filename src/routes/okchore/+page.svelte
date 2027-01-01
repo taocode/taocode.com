@@ -34,7 +34,7 @@
     <p class="my-6">
       <a
         href="https://okchore.com"
-        class="btn rounded bg-green-700 text-white! btn-lg hover:bg-green-800 hover:no-underline! hover:filter-none!">
+        class="btn rounded bg-green-700 text-white! btn-lg hover:bg-green-800 hover:filter-none!">
         Try OK Chore
       </a>
     </p>
@@ -261,7 +261,7 @@
     <p class="my-6">
       <a
         href="https://okchore.com"
-        class="btn rounded bg-green-700 text-white! btn-lg hover:bg-green-800 hover:no-underline! hover:filter-none!">
+        class="btn rounded bg-green-700 text-white! btn-lg hover:bg-green-800 hover:filter-none!">
         Try OK Chore
       </a>
     </p>

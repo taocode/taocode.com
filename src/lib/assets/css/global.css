@@ -74,7 +74,12 @@ h6 {
 }
 
 .mj a:hover {
-  @apply text-green-800 underline;
+  @apply text-green-800;
+}
+
+/* Underline text links, not links styled as buttons. :where() adds no specificity. */
+.mj a:where(:not(.btn, .btn-icon)):hover {
+  @apply underline;
 }
 
 .mj h1 {
