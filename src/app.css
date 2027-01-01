@@ -19,3 +19,14 @@
 .btn-icon:disabled {
   cursor: not-allowed;
 }
+
+/* The site's main button. Hovering only darkens the background, so Skeleton's
+   brightness filter, which also changes the text, is off. */
+@utility preset-filled-primary {
+  background-color: var(--color-green-700);
+  color: var(--color-white);
+  &:hover {
+    background-color: var(--color-green-800);
+    filter: none !important;
+  }
+}
